@@ -1,11 +1,14 @@
-#include "checks/bitset.h"
-#include "checks/explicitcapture.h"
-#include "checks/makeauto.h"
-#include "checks/prohibitat.h"
-#include "checks/pybind/bindcase.h"
-#include "checks/pybind/pythonrepr.h"
-#include "checks/whilenotfor.h"
 #include "clang-tidy/ClangTidyModule.h"
+#include "dev/tidyexts/checks/bitset.h"
+#include "dev/tidyexts/checks/explicitcapture.h"
+#include "dev/tidyexts/checks/loggingformat.h"
+#include "dev/tidyexts/checks/makeauto.h"
+#include "dev/tidyexts/checks/noheadernamespaceimports.h"
+#include "dev/tidyexts/checks/prohibitat.h"
+#include "dev/tidyexts/checks/projectincludepath.h"
+#include "dev/tidyexts/checks/pybind/bindcase.h"
+#include "dev/tidyexts/checks/pybind/pythonrepr.h"
+#include "dev/tidyexts/checks/whilenotfor.h"
 
 namespace clang::tidy::misc {
 class DesbordanteModule : public ClangTidyModule {
@@ -18,6 +21,10 @@ public:
         factories.registerCheck<BindCaseCheck>("desbordante.pybind.BindCase");
         factories.registerCheck<PythonReprCheck>("desbordante.pybind.Repr");
         factories.registerCheck<BitsetCheck>("desbordante.Bitset");
+        factories.registerCheck<NoHeaderNamespaceImportsCheck>(
+                "desbordante.NoHeaderNamespaceImports");
+        factories.registerCheck<ProjectIncludePathCheck>("desbordante.ProjectIncludePath");
+        factories.registerCheck<LoggingFormatCheck>("desbordante.LoggingFormat");
     }
 };
 

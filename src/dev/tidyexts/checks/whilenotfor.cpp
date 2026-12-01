@@ -1,4 +1,4 @@
-#include "checks/whilenotfor.h"
+#include "dev/tidyexts/checks/whilenotfor.h"
 
 #include "clang/AST/ASTTypeTraits.h"
 #include "clang/AST/Stmt.h"

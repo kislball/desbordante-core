@@ -1,4 +1,4 @@
-#include "makeauto.h"
+#include "dev/tidyexts/checks/makeauto.h"
 
 #include "clang/AST/Decl.h"
 #include "clang/ASTMatchers/ASTMatchers.h"

@@ -1,4 +1,4 @@
-#include "checks/explicitcapture.h"
+#include "dev/tidyexts/checks/explicitcapture.h"
 
 #include <clang/AST/ASTTypeTraits.h>
 #include <clang/AST/ExprCXX.h>

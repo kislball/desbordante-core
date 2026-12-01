@@ -1,4 +1,4 @@
-#include "prohibitat.h"
+#include "dev/tidyexts/checks/prohibitat.h"
 
 #include <clang/AST/ASTTypeTraits.h>
 #include <clang/AST/DeclCXX.h>

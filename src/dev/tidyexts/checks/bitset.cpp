@@ -1,4 +1,4 @@
-#include "checks/bitset.h"
+#include "dev/tidyexts/checks/bitset.h"
 
 #include <string>
 
@@ -53,7 +53,7 @@ void BitsetCheck::check(MatchFinder::MatchResult const& Result) {
     auto const source = Lexer::getSourceText(range, sm, lang);
     if (source.contains("/*") || source.contains("//") || source.contains('#')) return;
 
-    auto const operand_text = [&](Expr const& operand) -> std::string {
+    auto const operand_text = [&sm, &lang](Expr const& operand) -> std::string {
         bool invalid = false;
         auto const text = Lexer::getSourceText(
                 CharSourceRange::getTokenRange(operand.getSourceRange()), sm, lang, &invalid);
