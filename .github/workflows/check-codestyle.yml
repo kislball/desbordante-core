@@ -62,16 +62,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: |
-          sudo apt-get update
-          sudo apt-get install -y ninja-build
       - uses: ZedThree/clang-tidy-review@v0.23.1
         id: review
         with:
-          # Using Clang for compile commands generation to avoid parsing issues
-          # https://clangd.llvm.org/design/compile-commands#subtle-parsing-problems
-          apt_packages: python3-dev,libboost1.88-all-dev,clang,llvm-dev,libclang-dev
-          cmake_command: cmake --preset compilecommands -DCMAKE_CXX_COMPILER=clang++ -G "Unix Makefiles"
+          clang_tidy_version: '21'
+          apt_packages: python3-dev,libboost1.88-all-dev,clang-21,llvm-21-dev,libclang-21-dev
+          cmake_command: >-
+            cmake --preset compilecommands -G "Unix Makefiles"
+            -DCMAKE_CXX_COMPILER=clang++-21
+            -DLLVM_DIR=/usr/lib/llvm-21/lib/cmake/llvm
+            -DClang_DIR=/usr/lib/llvm-21/lib/cmake/clang
           build_dir: build/compilecommands
           config_file: '.clang-tidy'
           include: "*.c,*.cc,*.cpp,*.cxx"
