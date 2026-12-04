@@ -1,10 +1,13 @@
 #pragma once
 
-#include <clang/AST/Type.h>
 #include <optional>
 #include <string>
 
 #include "clang-tidy/ClangTidyCheck.h"
+
+namespace clang {
+class CXXRecordDecl;
+}  // namespace clang
 
 namespace clang::tidy::misc {
 
@@ -21,7 +24,7 @@ private:
     enum class ContainerKind : int { kMapLike, kVectorLike };
 
     std::string GenerateFixText(ContainerKind kind, std::string const& idx_var, bool is_arrow);
-    std::optional<ContainerKind> ResolveContainerKind(QualType const& type);
+    std::optional<ContainerKind> ResolveContainerKind(CXXRecordDecl const& record);
 };
 
 }  // namespace clang::tidy::misc

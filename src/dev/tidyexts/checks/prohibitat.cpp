@@ -28,9 +28,9 @@ void ProhibitAtCheck::check(MatchFinder::MatchResult const& Result) {
     auto const* idx_arg = Result.Nodes.getNodeAs<Expr>("idxarg");
     if (idx_arg == nullptr) return;
 
-    auto const container_type =
-            Result.Context->getCanonicalTagType(call->getMethodDecl()->getParent());
-    auto const opt_type = ResolveContainerKind(container_type);
+    auto const* method = call->getMethodDecl();
+    if (method == nullptr) return;
+    auto const opt_type = ResolveContainerKind(*method->getParent());
     if (!opt_type.has_value()) return;
     auto const type = opt_type.value();
 
@@ -52,10 +52,8 @@ void ProhibitAtCheck::check(MatchFinder::MatchResult const& Result) {
 }
 
 std::optional<ProhibitAtCheck::ContainerKind> ProhibitAtCheck::ResolveContainerKind(
-        QualType const& type) {
-    auto const* rd = type->getAsCXXRecordDecl();
-    if (rd == nullptr) return std::nullopt;
-    std::string const name = rd->getQualifiedNameAsString();
+        CXXRecordDecl const& record) {
+    std::string const name = record.getQualifiedNameAsString();
 
     if (name == "std::vector" || name == "std::array") {
         return ContainerKind::kVectorLike;

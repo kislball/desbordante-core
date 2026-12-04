@@ -1,4 +1,10 @@
+#include <llvm/Config/llvm-config.h>
+
 #include "clang-tidy/ClangTidyModule.h"
+#if LLVM_VERSION_MAJOR < 22
+#include "clang-tidy/ClangTidyModuleRegistry.h"
+#endif
+
 #include "dev/tidyexts/checks/bitset.h"
 #include "dev/tidyexts/checks/explicitcapture.h"
 #include "dev/tidyexts/checks/loggingformat.h"

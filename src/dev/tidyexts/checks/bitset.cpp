@@ -35,6 +35,7 @@ void BitsetCheck::registerMatchers(MatchFinder* Finder) {
 
 void BitsetCheck::check(MatchFinder::MatchResult const& Result) {
     auto const* difference = Result.Nodes.getNodeAs<CXXOperatorCallExpr>("difference");
+    if (difference == nullptr) return;
     auto const* none = Result.Nodes.getNodeAs<CXXMemberCallExpr>("none");
     auto const& replacement = none ? static_cast<Expr const&>(*none) : *difference;
     auto diagnostic = diag(none ? none->getExprLoc() : difference->getOperatorLoc(),
@@ -65,8 +66,11 @@ void BitsetCheck::check(MatchFinder::MatchResult const& Result) {
         return ("(" + text + ")").str();
     };
 
-    auto const lhs = operand_text(*Result.Nodes.getNodeAs<Expr>("positive"));
-    auto const rhs = operand_text(*Result.Nodes.getNodeAs<Expr>("negative"));
+    auto const* positive = Result.Nodes.getNodeAs<Expr>("positive");
+    auto const* negative = Result.Nodes.getNodeAs<Expr>("negative");
+    if (positive == nullptr || negative == nullptr) return;
+    auto const lhs = operand_text(*positive);
+    auto const rhs = operand_text(*negative);
     if (lhs.empty() || rhs.empty()) return;
 
     diagnostic << FixItHint::CreateReplacement(
